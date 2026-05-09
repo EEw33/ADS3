@@ -1,0 +1,146 @@
+TASK 1: Depth First Search (DFS)
+
+Source Node: A
+Adjacency Lists:
+A: C B D
+B: A C E G
+C: A B D
+D: C A
+E: G F B
+F: G E
+G: F B
+
+DFS Visit Order:
+A -> C -> B -> E -> G -> F -> D
+
+Detailed Trace (Recursive Call Stack):
+dfs(A)
+  |-- check C (unvisited)
+  |-- dfs(C)
+  |     |-- check A (visited)
+  |     |-- check B (unvisited)
+  |     |-- dfs(B)
+  |     |     |-- check A (visited)
+  |     |     |-- check C (visited)
+  |     |     |-- check E (unvisited)
+  |     |     |-- dfs(E)
+  |     |     |     |-- check G (unvisited)
+  |     |     |     |-- dfs(G)
+  |     |     |     |     |-- check F (unvisited)
+  |     |     |     |     |-- dfs(F)
+  |     |     |     |     |     |-- check G (visited)
+  |     |     |     |     |     |-- check E (visited)
+  |     |     |     |     |     |-- return (F done)
+  |     |     |     |     |-- check B (visited)
+  |     |     |     |     |-- return (G done)
+  |     |     |     |-- check F (visited)
+  |     |     |     |-- check B (visited)
+  |     |     |     |-- return (E done)
+  |     |     |-- check G (visited)
+  |     |     |-- return (B done)
+  |     |-- check D (unvisited)
+  |     |-- dfs(D)
+  |     |     |-- check C (visited)
+  |     |     |-- check A (visited)
+  |     |     |-- return (D done)
+  |     |-- return (C done)
+  |-- check B (visited)
+  |-- check D (visited)
+  |-- return (A done)
+
+----------------------------------
+
+TASK 2: Breadth First Search (BFS)
+
+Source Node: A
+
+BFS Visit Order:
+A -> C -> B -> D -> E -> G -> F
+
+Detailed Trace (Queue State & Processing):
+Initialization: Mark A visited. Enqueue A.
+Queue: [A]
+
+1. Dequeue A.
+   Neighbors of A: C, B, D.
+   Mark C, B, D visited. Enqueue C, B, D.
+   Queue: [C, B, D]
+
+2. Dequeue C.
+   Neighbors of C: A (visited), B (visited), D (visited).
+   Queue: [B, D]
+
+3. Dequeue B.
+   Neighbors of B: A (visited), C (visited), E (unvisited), G (unvisited).
+   Mark E, G visited. Enqueue E, G.
+   Queue: [D, E, G]
+
+4. Dequeue D.
+   Neighbors of D: C (visited), A (visited).
+   Queue: [E, G]
+
+5. Dequeue E.
+   Neighbors of E: G (visited), F (unvisited), B (visited).
+   Mark F visited. Enqueue F.
+   Queue: [G, F]
+
+6. Dequeue G.
+   Neighbors of G: F (visited), B (visited).
+   Queue: [F]
+
+7. Dequeue F.
+   Neighbors of F: G (visited), E (visited).
+   Queue: [] (Empty, search terminates)
+
+----------------------------------
+
+TASK 4: Dijkstra's Algorithm (Shortest Path)
+
+Source Node: Edinburgh
+Destination Node: Dundee
+
+Task3.Graph Edges & Weights:
+Glasgow - Stirling : 50
+Glasgow - Edinburgh: 70
+Stirling - Perth   : 40
+Stirling - Edinburgh: 50
+Edinburgh - Perth  : 100
+Perth - Dundee     : 60
+
+Detailed Trace (Priority Queue & Distance Updates):
+Init: Set distance to Edinburgh = 0, all others = Infinity.
+Priority Queue (PQ) State: [(Edinburgh, 0)]
+
+Step 1: Pop (Edinburgh, 0)
+- Evaluate neighbors of Edinburgh:
+  * Glasgow: 0 + 70 = 70. (70 < Inf) -> Update Glasgow distance to 70.
+  * Stirling: 0 + 50 = 50. (50 < Inf) -> Update Stirling distance to 50.
+  * Perth: 0 + 100 = 100. (100 < Inf) -> Update Perth distance to 100.
+- PQ State: [(Stirling, 50), (Glasgow, 70), (Perth, 100)]
+
+Step 2: Pop (Stirling, 50)
+- Evaluate neighbors of Stirling:
+  * Glasgow: 50 + 50 = 100. (100 > 70) -> Ignore.
+  * Edinburgh: (Already visited/shorter).
+  * Perth: 50 + 40 = 90. (90 < 100) -> Update Perth distance to 90. Predecessor is now Stirling.
+- PQ State: [(Glasgow, 70), (Perth, 90)]
+
+Step 3: Pop (Glasgow, 70)
+- Evaluate neighbors of Glasgow:
+  * Stirling: 70 + 50 = 120. (120 > 50) -> Ignore.
+  * Edinburgh: (Already visited).
+- PQ State: [(Perth, 90)]
+
+Step 4: Pop (Perth, 90)
+- Evaluate neighbors of Perth:
+  * Stirling: (Already visited).
+  * Edinburgh: (Already visited).
+  * Dundee: 90 + 60 = 150. (150 < Inf) -> Update Dundee distance to 150. Predecessor is Perth.
+- PQ State: [(Dundee, 150)]
+
+Step 5: Pop (Dundee, 150)
+- Target reached.
+
+Resulting Shortest Path:
+Edinburgh -> Stirling -> Perth -> Dundee
+Total Distance: 150
